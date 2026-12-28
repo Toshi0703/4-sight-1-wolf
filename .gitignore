@@ -1,3 +1,13 @@
-# Godot 4+ specific ignores
+# Godot 4
 .godot/
-/android/
+
+# Imported assets and editor cache
+.import/
+
+# Temporary files
+*.tmp
+*.bak
+
+# OS files
+.DS_Store
+Thumbs.db
