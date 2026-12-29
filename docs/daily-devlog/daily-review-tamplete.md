@@ -38,6 +38,7 @@
 ## 関連Issue・コミット
 - Issue：
 - Commit：
+- full SHA：
 
 ## 作業時間
 - 約 時間
