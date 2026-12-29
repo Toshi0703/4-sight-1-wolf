@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://7276f4ek40ld"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c41w6"]
+size = Vector2(800, 40)
+
+[node name="Floor" type="StaticBody2D" unique_id=111424569]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=490392933]
+shape = SubResource("RectangleShape2D_c41w6")
+
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=954851629]
+color = Color(0.6128283, 0.23872173, 0, 1)
+polygon = PackedVector2Array(-400, -20, 400, -20, 400, 20, -400, 20)

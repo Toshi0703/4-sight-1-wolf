@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://xmxe5jrchguf"]
+
+[ext_resource type="Script" uid="uid://2wkrum8wjat7" path="res://enemy.gd" id="1_7p1mj"]
+[ext_resource type="Texture2D" uid="uid://d1wcnlqsj5qhw" path="res://assets/images/sample_enemy.png" id="2_md0e3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_md0e3"]
+size = Vector2(70, 70)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5uy6h"]
+size = Vector2(72, 72)
+
+[node name="Enemy" type="CharacterBody2D" unique_id=265774453]
+collision_layer = 4
+script = ExtResource("1_7p1mj")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2119326231]
+scale = Vector2(0.16894531, 0.16894531)
+texture = ExtResource("2_md0e3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=504914152]
+position = Vector2(0, 12)
+shape = SubResource("RectangleShape2D_md0e3")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=223612378]
+
+[node name="FloorCheck" type="RayCast2D" parent="." unique_id=1850997220]
+position = Vector2(39, 0)
+target_position = Vector2(0, 60)
+
+[node name="HitBox" type="Area2D" parent="." unique_id=1013368798]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" unique_id=981409812]
+position = Vector2(0, 12)
+shape = SubResource("RectangleShape2D_5uy6h")
+debug_color = Color(0.87086713, 0.3478986, 0.10298989, 0.41960785)
