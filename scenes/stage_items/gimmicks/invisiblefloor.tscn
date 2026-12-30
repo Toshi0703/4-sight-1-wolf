@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://b02qg0nclpfr2"]
+
+[ext_resource type="Script" uid="uid://c443v11eod0lr" path="res://scripts/gimmicks/invisiblefloor.gd" id="1_23e0j"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c41w6"]
+size = Vector2(200, 40)
+
+[node name="InvisibleFloor" type="StaticBody2D" unique_id=111424569]
+collision_mask = 2
+script = ExtResource("1_23e0j")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=490392933]
+shape = SubResource("RectangleShape2D_c41w6")
+
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=954851629]
+color = Color(0.61753523, 0.72117907, 0.9617049, 1)
+polygon = PackedVector2Array(-100, -20, 100, -20, 100, 20, -100, 20)

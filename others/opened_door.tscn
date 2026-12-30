@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://d1c0mqqd5hlrj"]
+
+[ext_resource type="Script" uid="uid://4xuj736yigh2" path="res://scripts/others/open_door.gd" id="1_cc6ki"]
+[ext_resource type="Texture2D" uid="uid://ceeuunrnjqjf" path="res://assets/images/sample_opened_door.png" id="2_1o1ni"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_iwnps"]
+size = Vector2(108, 150)
+
+[node name="Opened_Door" type="Area2D" unique_id=115672866]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_cc6ki")
+next_scene = "uid://mhnjtlnbq7o0"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=180927874]
+scale = Vector2(0.20922853, 0.20922853)
+texture = ExtResource("2_1o1ni")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1544651358]
+position = Vector2(0, 13.5)
+shape = SubResource("RectangleShape2D_iwnps")

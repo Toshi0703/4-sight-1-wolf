@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://d2k31172nnjbo"]
+
+[ext_resource type="Texture2D" uid="uid://8j6b63bse1tu" path="res://assets/images/sample_closed_door.png" id="1_t8ayx"]
+[ext_resource type="Script" uid="uid://dqj852w4c2dwq" path="res://scripts/others/closed_door.gd" id="1_ub8p4"]
+[ext_resource type="PackedScene" uid="uid://d1c0mqqd5hlrj" path="res://others/opened_door.tscn" id="2_3xlhj"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ub8p4"]
+size = Vector2(150, 176)
+
+[node name="Closed_Door" type="Area2D" unique_id=1309388676]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_ub8p4")
+opened_door = ExtResource("2_3xlhj")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=388232839]
+scale = Vector2(0.209, 0.209)
+texture = ExtResource("1_t8ayx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=286888104]
+shape = SubResource("RectangleShape2D_ub8p4")

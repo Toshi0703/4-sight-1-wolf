@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://bj7hnf42doex3"]
+
+[ext_resource type="Script" uid="uid://co5djqhcufp8n" path="res://scripts/stagesystem.gd" id="1_mchxx"]
+[ext_resource type="PackedScene" uid="uid://ctuin7tgxfh3t" path="res://scenes/stage_items/player.tscn" id="2_umyg1"]
+[ext_resource type="PackedScene" uid="uid://7276f4ek40ld" path="res://others/floor.tscn" id="3_lug6x"]
+[ext_resource type="PackedScene" uid="uid://xmxe5jrchguf" path="res://scenes/stage_items/enemies/enemy.tscn" id="4_rdexs"]
+[ext_resource type="PackedScene" uid="uid://bko68qq5yiboj" path="res://scenes/stage_items/traps/trap.tscn" id="5_234nn"]
+[ext_resource type="PackedScene" uid="uid://drt71m052m72h" path="res://scenes/stage_items/gimmicks/key.tscn" id="6_drotj"]
+[ext_resource type="PackedScene" uid="uid://d2k31172nnjbo" path="res://others/closed_door.tscn" id="7_lo6ek"]
+[ext_resource type="PackedScene" uid="uid://btlet8xy3innm" path="res://scenes/stage_items/gimmicks/gimmick_button.tscn" id="8_w5a8x"]
+[ext_resource type="PackedScene" uid="uid://b02qg0nclpfr2" path="res://scenes/stage_items/gimmicks/invisiblefloor.tscn" id="9_ic6gb"]
+[ext_resource type="PackedScene" uid="uid://54de4ipor5xh" path="res://scenes/stage_items/remainingtime.tscn" id="10_umyg1"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_iwnps"]
+size = Vector2(3540, 100)
+
+[node name="Stage2" type="Node2D" unique_id=139827335]
+script = ExtResource("1_mchxx")
+
+[node name="Player" parent="." unique_id=1538699792 instance=ExtResource("2_umyg1")]
+position = Vector2(1, -105)
+
+[node name="Floor" parent="." unique_id=111424569 instance=ExtResource("3_lug6x")]
+
+[node name="Floor2" parent="." unique_id=1392885975 instance=ExtResource("3_lug6x")]
+position = Vector2(-341, 214)
+
+[node name="FallDetector" type="Area2D" parent="." unique_id=660247087]
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FallDetector" unique_id=1968771505]
+position = Vector2(-5.5, 500)
+shape = SubResource("RectangleShape2D_iwnps")
+
+[node name="Enemy" parent="." unique_id=265774453 instance=ExtResource("4_rdexs")]
+position = Vector2(-137, 144)
+
+[node name="Trap" parent="." unique_id=1206132802 instance=ExtResource("5_234nn")]
+position = Vector2(609, 154)
+
+[node name="key" parent="." unique_id=1925073853 instance=ExtResource("6_drotj")]
+position = Vector2(606, 13)
+
+[node name="Closed_Door" parent="." unique_id=1309388676 instance=ExtResource("7_lo6ek")]
+position = Vector2(-223, -111)
+
+[node name="gimmick_button" parent="." unique_id=1324790208 node_paths=PackedStringArray("target") instance=ExtResource("8_w5a8x")]
+position = Vector2(-14, 162)
+target = NodePath("../InvisibleFloor")
+
+[node name="InvisibleFloor" parent="." unique_id=1331813273 instance=ExtResource("9_ic6gb")]
+position = Vector2(611, 97)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=433114957]
+
+[node name="RemainingTime" parent="CanvasLayer" unique_id=1099217672 instance=ExtResource("10_umyg1")]
+
+[connection signal="body_entered" from="FallDetector" to="." method="_on_fall_detector_body_entered"]

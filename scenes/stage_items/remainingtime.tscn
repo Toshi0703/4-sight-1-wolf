@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://54de4ipor5xh"]
+
+[ext_resource type="Script" uid="uid://pm0hdvdrh1qa" path="res://scripts/remainingtime.gd" id="1_5qlxo"]
+
+[node name="RemainingTime" type="Control" unique_id=1099217672]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_5qlxo")
+next_scene = "uid://mhnjtlnbq7o0"
+
+[node name="Timer" type="Timer" parent="." unique_id=975344123]
+one_shot = true
+
+[node name="Label" type="Label" parent="." unique_id=463725451]
+layout_mode = 0
+offset_left = 980.0
+offset_right = 1280.0
+offset_bottom = 130.0
+theme_override_font_sizes/font_size = 30
+horizontal_alignment = 2

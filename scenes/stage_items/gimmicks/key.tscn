@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://drt71m052m72h"]
+
+[ext_resource type="Script" uid="uid://dprdv6ymjndnp" path="res://scripts/gimmicks/key.gd" id="1_fttkb"]
+[ext_resource type="Texture2D" uid="uid://cwtqm8jh562jl" path="res://assets/images/sample_key.png" id="1_yk2u2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fttkb"]
+size = Vector2(128, 128)
+
+[node name="key" type="Area2D" unique_id=1925073853]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_fttkb")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=683381986]
+scale = Vector2(0.17773438, 0.17773438)
+texture = ExtResource("1_yk2u2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1991937725]
+shape = SubResource("RectangleShape2D_fttkb")

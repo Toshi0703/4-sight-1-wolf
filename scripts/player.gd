@@ -13,6 +13,7 @@ var jump_buffer_timer: float = 0.0
 var is_jumping: bool = false                 # ジャンプで上昇中かどうか
 var start_position: Vector2                  # 戻る場所
 
+var has_key: bool = false
 
 func _ready() -> void:
 	start_position = global_position
@@ -25,6 +26,17 @@ func respawn() -> void:
 	jump_buffer_timer = 0.0
 	is_jumping = false
 
+func goal() -> void:
+	#playerを見えなくする
+	hide()
+	#移動処理を無効化
+	set_physics_process(false)
+	#当たり判定を無効化
+	$CollisionShape2D.set_deferred("disabled", true)
+	
+	
+func get_key() -> void:
+	has_key = true
 
 func _physics_process(delta: float) -> void:
 	# コヨーテタイム：地面にいる間は満タン、離れたら減らす

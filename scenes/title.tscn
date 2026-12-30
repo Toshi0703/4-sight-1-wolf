@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://cpwy36we4ku3d"]
+
+[ext_resource type="Script" uid="uid://b7wf8ohi2cjy8" path="res://title.gd" id="1_4ignj"]
+
+[node name="title" type="Control" unique_id=2001684135]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_4ignj")
+next_scene = "uid://b0l2xqe23733v"
+
+[node name="StartButton" type="Button" parent="." unique_id=222248221]
+layout_mode = 0
+offset_left = 366.0
+offset_top = 214.0
+offset_right = 836.0968
+offset_bottom = 461.0
+text = "stage1"
