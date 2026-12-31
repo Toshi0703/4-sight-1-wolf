@@ -8,21 +8,29 @@
 - 原則としてIssue単位で作業し、変更内容をCommitに記録する。
 - `main` ブランチには直接変更を加えず、作業ブランチからPull Requestを通して反映する。
 
-## 2. ブランチ命名規則
+## 2. 命名規則
 
-ブランチ名は以下の形式とする。
+### ①ブランチ命名規則
+ブランチ名のルールをここに記す。
 
-`<種類>/issue-<Issue番号>-<変更内容>`
+`<種類>/issue<Issue番号>-<変更内容>`
 
-| 種類 | 用途 | 例 |
-|---|---|---|
-| feat | 新機能の追加 | feat/issue-2-player-movement |
-| fix | バグ修正 | fix/issue-5-role-display |
-| docs | ドキュメントの変更 | docs/issue-1-development-rules |
-| refactor | コードの整理・改善 | refactor/issue-8-game-flow |
-| chore | 環境設定・雑務 | chore/issue-1-project-setup |
+・feat　→　新機能の追加
+例：feat/issue2-player-movement
 
-### ブランチ運用
+・fix    →　バグ修正
+例：fix/issue5-role-display
+
+・docs    →　文書の変更/作成
+例：docs/issue1-development-rules
+
+・refactor   →　動作を変えずにコード整理
+例：refactor/issue8-game-flow
+
+・chore    →　環境設定や雑務
+例：chore/issue1-project-setup
+
+- ブランチ運用
 
 1. 作業開始前に `main` ブランチを最新状態にする。
 2. 対応するIssueから作業ブランチを作成する。
@@ -31,6 +39,29 @@
 5. Pull Requestを作成し、`main` への反映を申請する。
 6. マージ後、作業ブランチを削除する。
 7. 次の作業では最新の `main` から新しいブランチを作成する。
+
+### ②コミットメッセージ命名規則
+commit時のsummaryに書く内容のルールをここに記す（ブランチ命名規則とほぼ同じ）。
+
+`<種類>/issue<Issue番号>-<変更内容（日本語）>`
+
+・feat　→　新機能の追加
+例：feat/issue2-プレイヤーの移動機能を追加
+
+・fix    →　バグ修正
+例：fix/issue2-落下時の判定を修正
+
+・docs    →　文書の変更/作成
+例：docs/issue1-READMEを作成
+
+・refactor   →　動作を変えずにコード整理
+例：refactor/issue2-移動処理を関数に分割
+
+・test    →　テストの追加・変更
+例：test/issue2-プレイヤー移動の動作を確認
+
+・chore    →　環境設定や雑務
+例：chore/issue1-Godot用gitignoreを追加
 
 ## 3. Issue・Pull Requestの運用
 
@@ -124,9 +155,8 @@ Discordは仕様の相談・議論に使用するが、重要な決定事項はG
 3. Issueの完了条件に沿って作業する。
 4. 変更内容をCommit・Pushする。
 5. Pull Requestを作成する。
-6. 他のメンバーによる確認を受ける。
-7. `main` にマージする。
-8. IssueをCloseし、必要なドキュメントを更新する。
+6. ディレクターの確認を受ける。
+→修正がなければディレクターが`main` にマージする。
 
 ## 6. 運用ルールの見直し
 
