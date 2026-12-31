@@ -55,7 +55,7 @@ offset_top = 370.0
 offset_right = 790.0
 offset_bottom = 433.0
 theme_override_font_sizes/font_size = 40
-text = "Host a Room"
+text = "部屋を立てる"
 
 [node name="Join_Room_Button" type="Button" parent="." unique_id=1185370314]
 layout_mode = 0
@@ -64,4 +64,29 @@ offset_top = 480.0
 offset_right = 790.0
 offset_bottom = 543.0
 theme_override_font_sizes/font_size = 40
-text = "Join"
+text = "部屋に参加"
+
+[node name="JoinPanel" type="VBoxContainer" parent="." unique_id=1992766734]
+visible = false
+layout_mode = 0
+offset_left = 921.0
+offset_top = 399.0
+offset_right = 1105.0
+offset_bottom = 588.0
+
+[node name="RoomIdInput" type="LineEdit" parent="JoinPanel" unique_id=1900831712]
+layout_mode = 2
+placeholder_text = "5桁のルームID"
+alignment = 1
+max_length = 5
+
+[node name="ConfirmButton" type="Button" parent="JoinPanel" unique_id=1521184501]
+layout_mode = 2
+text = "参加する"
+
+[node name="StatusLabel" type="Label" parent="." unique_id=1811968197]
+layout_mode = 0
+offset_left = 921.0
+offset_top = 399.0
+offset_right = 961.0
+offset_bottom = 422.0
