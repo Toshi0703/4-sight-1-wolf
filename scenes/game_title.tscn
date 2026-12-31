@@ -90,3 +90,10 @@ offset_left = 921.0
 offset_top = 399.0
 offset_right = 961.0
 offset_bottom = 422.0
+
+[node name="LeaveButton" type="Button" parent="." unique_id=1566018738]
+visible = false
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+text = "退出する"
