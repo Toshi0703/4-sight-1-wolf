@@ -23,7 +23,7 @@ position = Vector2(1, -105)
 [node name="Floor" parent="." unique_id=111424569 instance=ExtResource("3_lug6x")]
 
 [node name="Floor2" parent="." unique_id=1392885975 instance=ExtResource("3_lug6x")]
-position = Vector2(-341, 214)
+position = Vector2(-808, 114)
 
 [node name="FallDetector" type="Area2D" parent="." unique_id=660247087]
 collision_mask = 2
@@ -33,7 +33,7 @@ position = Vector2(-5.5, 500)
 shape = SubResource("RectangleShape2D_iwnps")
 
 [node name="Enemy" parent="." unique_id=265774453 instance=ExtResource("4_rdexs")]
-position = Vector2(-137, 144)
+position = Vector2(-872, 32)
 
 [node name="Trap" parent="." unique_id=1206132802 instance=ExtResource("5_234nn")]
 position = Vector2(609, 154)
@@ -45,7 +45,7 @@ position = Vector2(606, 13)
 position = Vector2(-223, -111)
 
 [node name="gimmick_button" parent="." unique_id=1324790208 node_paths=PackedStringArray("target") instance=ExtResource("8_w5a8x")]
-position = Vector2(-14, 162)
+position = Vector2(-1156, 65)
 target = NodePath("../InvisibleFloor")
 
 [node name="InvisibleFloor" parent="." unique_id=1331813273 instance=ExtResource("9_ic6gb")]

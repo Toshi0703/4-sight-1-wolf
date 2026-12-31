@@ -12,15 +12,27 @@
 [ext_resource type="PackedScene" uid="uid://54de4ipor5xh" path="res://scenes/stage_items/remainingtime.tscn" id="10_4fnny"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_iwnps"]
-size = Vector2(3540, 100)
+size = Vector2(50000, 100)
 
 [node name="Stage1" type="Node2D" unique_id=139827335]
 script = ExtResource("1_co1ia")
 
 [node name="Player" parent="." unique_id=1538699792 instance=ExtResource("2_4fnny")]
-position = Vector2(1, -105)
+position = Vector2(-322, -108)
 
 [node name="Floor" parent="." unique_id=111424569 instance=ExtResource("3_5jilv")]
+
+[node name="Floor2" parent="." unique_id=1973966435 instance=ExtResource("3_5jilv")]
+position = Vector2(380, -170)
+floor_size = Vector2(40, 300)
+
+[node name="Floor3" parent="." unique_id=268944747 instance=ExtResource("3_5jilv")]
+position = Vector2(164, -175)
+floor_size = Vector2(150, 40)
+
+[node name="Floor4" parent="." unique_id=1815251449 instance=ExtResource("3_5jilv")]
+position = Vector2(1314, 0)
+floor_size = Vector2(200, 40)
 
 [node name="FallDetector" type="Area2D" parent="." unique_id=660247087]
 collision_mask = 2
@@ -30,25 +42,26 @@ position = Vector2(-5.5, 500)
 shape = SubResource("RectangleShape2D_iwnps")
 
 [node name="Enemy" parent="." unique_id=265774453 instance=ExtResource("4_212wl")]
-position = Vector2(142, -113)
+position = Vector2(191, -70)
 
 [node name="Trap" parent="." unique_id=1206132802 instance=ExtResource("5_310cc")]
-position = Vector2(469, -8)
+position = Vector2(-76, -34)
 
 [node name="key" parent="." unique_id=1925073853 instance=ExtResource("6_4rt7r")]
-position = Vector2(-335, -247)
+position = Vector2(-9, -459)
 
 [node name="Closed_Door" parent="." unique_id=1309388676 instance=ExtResource("7_003fr")]
-position = Vector2(1113, -107)
+position = Vector2(1314, -109)
 
 [node name="gimmick_button" parent="." unique_id=1324790208 node_paths=PackedStringArray("target") instance=ExtResource("8_6pk31")]
-position = Vector2(305, -49)
+position = Vector2(453, -210)
 target = NodePath("../InvisibleFloor")
 
 [node name="InvisibleFloor" parent="." unique_id=1331813273 instance=ExtResource("9_cr1p7")]
-position = Vector2(781, 0)
+position = Vector2(801, 0)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1220773239]
+visible = false
 
 [node name="RemainingTime" parent="CanvasLayer" unique_id=1099217672 instance=ExtResource("10_4fnny")]
 

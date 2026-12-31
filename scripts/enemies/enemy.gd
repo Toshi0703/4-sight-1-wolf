@@ -15,8 +15,9 @@ func _ready():
 
 func _on_hit_box_body_entered(body):
 	# respawn を持つもの（操作キャラクター）だけ戻す
-	if body.has_method("respawn"):
-		body.respawn()
+	#if body.has_method("respawn"):
+		#body.respawn()
+	GameManager.finish_stage(false)
 
 
 func _physics_process(delta):

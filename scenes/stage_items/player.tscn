@@ -1,23 +1,58 @@
 [gd_scene format=3 uid="uid://ctuin7tgxfh3t"]
 
-[ext_resource type="Texture2D" uid="uid://474paat04scr" path="res://assets/images/tentative-character.png" id="1_3vyb7"]
 [ext_resource type="Script" uid="uid://ik0xm47t0fxa" path="res://scripts/player.gd" id="1_g2els"]
+[ext_resource type="Texture2D" uid="uid://b1ibpioriudht" path="res://assets/images/player.png" id="2_n423n"]
+[ext_resource type="Texture2D" uid="uid://sdmju1a2qnbk" path="res://assets/images/player_jumpping.png" id="3_kfs3m"]
+[ext_resource type="Texture2D" uid="uid://bet1qm8yuwowm" path="res://assets/images/player_walking.png" id="5_ajqjw"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qcmqu"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_n423n")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_kfs3m")
+}],
+"loop": 1,
+"name": &"jump",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_ajqjw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_n423n")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 5.0
+}]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g2els"]
-size = Vector2(52, 132)
+size = Vector2(31, 130)
 
 [node name="Player" type="CharacterBody2D" unique_id=1538699792 groups=["player"]]
 collision_layer = 2
 script = ExtResource("1_g2els")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=518186457]
-scale = Vector2(0.16796875, 0.16796875)
-texture = ExtResource("1_3vyb7")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2044535274]
-position = Vector2(0, 6)
-shape = SubResource("RectangleShape2D_g2els")
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1741993169]
+position = Vector2(-2.0000007, 0.9999995)
+scale = Vector2(0.16519459, 0.1651946)
+sprite_frames = SubResource("SpriteFrames_qcmqu")
+animation = &"walk"
+frame_progress = 0.04861164
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=155073795]
 offset = Vector2(0, -80)
 position_smoothing_enabled = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2044535274]
+position = Vector2(4, 18)
+shape = SubResource("RectangleShape2D_g2els")

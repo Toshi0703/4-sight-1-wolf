@@ -5,5 +5,6 @@ func _ready() -> void:
 
 func _on_body_entered(body):
 	# respawn を持つもの（操作キャラクター）だけ戻す
-	if body.has_method("respawn"):
-		body.respawn()
+	#if body.has_method("respawn"):
+		#body.respawn()
+	GameManager.finish_stage(false)

@@ -15,8 +15,8 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	if not timer.is_stopped():
 		var remaining := ceili(timer.time_left)
-		time_label.text = "残り時間: %d" % remaining
+		time_label.text = "ステージ%d　残り時間: %d" % [GameManager.stage_index + 1, remaining]
 
 func time_up() -> void:
 	time_label.text = "残り時間: 0"
-	get_tree().change_scene_to_file(next_scene)
+	GameManager.finish_stage(false)
