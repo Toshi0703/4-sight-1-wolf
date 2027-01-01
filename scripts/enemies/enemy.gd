@@ -7,7 +7,7 @@ var direction = 1
 
 @onready var floor_check: RayCast2D = $FloorCheck
 @onready var hit_box: Area2D = $HitBox
-
+@onready var sprite: Sprite2D = $Sprite2D
 
 func _ready():
 	hit_box.body_entered.connect(_on_hit_box_body_entered)
@@ -36,3 +36,5 @@ func _physics_process(delta):
 	# 進行方向に壁があれば反転
 	if is_on_wall() and get_wall_normal().x * direction < 0:
 		direction *= -1
+		
+	sprite.flip_h = direction < 0.0
