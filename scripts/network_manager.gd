@@ -26,6 +26,9 @@ func _ready() -> void:
 	Steam.lobby_joined.connect(_on_lobby_joined)
 	Steam.lobby_chat_update.connect(_on_lobby_chat_update)
 
+	# Steamから名前などの情報が届いたら、_on_persona_state_change を呼ぶ
+	Steam.persona_state_change.connect(_on_persona_state_change)
+
 func host_room() -> void:
 	is_hosting = true
 	room_id = "%05d" % randi_range(0, 99999)
@@ -79,12 +82,26 @@ func _on_lobby_joined(new_lobby_id: int, _permissions: int, _locked: bool, respo
 func _on_lobby_chat_update(changed_lobby_id: int, _changed_id: int, _making_change_id: int, _state: int) -> void:
 	if changed_lobby_id == lobby_id:
 		_update_members()
+		
+# ユーザー情報が届いたときに呼ばれる
+func _on_persona_state_change(_steam_id: int, _flags: int) -> void:
+	# 部屋にいる間だけ、参加者一覧を作り直す
+	if lobby_id != 0:
+		_update_members()
 
+# 参加者の名前を集めて、画面側（members_changed）に知らせる
 func _update_members() -> void:
 	var names := PackedStringArray()
+	# 部屋にいる人数分だけ繰り返す
 	for i in Steam.getNumLobbyMembers(lobby_id):
 		var member_id: int = Steam.getLobbyMemberByIndex(lobby_id, i)
-		names.append(Steam.getFriendPersonaName(member_id))
+		var member_name: String = Steam.getFriendPersonaName(member_id)
+		# 名前がまだ届いていない場合
+		if member_name == "" or member_name == "[unknown]":
+			# Steamに名前を問い合わせる（届くと persona_state_change が出る）
+			Steam.requestUserInformation(member_id, true)
+			member_name = "読み込み中..."
+		names.append(member_name)
 	members_changed.emit(names)
 	
 func leave_room() -> void:
